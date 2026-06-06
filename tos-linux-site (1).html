@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T_Os Linux</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --white: #ffffff;
+  --bg: #f5f5f7;
+  --bg2: #fbfbfd;
+  --text: #1d1d1f;
+  --text2: #6e6e73;
+  --text3: #aeaeb2;
+  --border: #d2d2d7;
+  --border-light: #e8e8ed;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-light: #e8f0fb;
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+body {
+  background: var(--bg2);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: rgba(251,251,253,0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.beta-pill {
+  background: var(--blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-dl {
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 980px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-dl:hover { background: var(--blue-hover); }
+
+/* SECTIONS */
+section { width: 100%; }
+.inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* HERO */
+.hero {
+  padding: 140px 22px 100px;
+  text-align: center;
+  background: var(--bg2);
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  letter-spacing: -0.1px;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -2.5px;
+  color: var(--text);
+  max-width: 700px;
+  margin: 0 auto 22px;
+}
+
+.hero-sub {
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: -0.2px;
+}
+.btn-blue:hover { background: var(--blue-hover); }
+
+.btn-text {
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: -0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.btn-text:hover { background: var(--blue-light); }
+
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  text-align: center;
+}
+.meta-val {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -1px;
+  display: block;
+}
+.meta-label {
+  font-size: 13px;
+  color: var(--text2);
+  display: block;
+  margin-top: 2px;
+}
+
+/* DIVIDER */
+.divider { border: none; border-top: 0.5px solid var(--border-light); }
+
+/* PILLARS */
+.pillars {
+  padding: 90px 22px;
+  background: var(--bg2);
+}
+
+.pillars-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.section-h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.section-desc {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border-light);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.pillar {
+  background: var(--white);
+  padding: 40px 32px;
+  transition: background 0.2s;
+}
+.pillar:hover { background: var(--bg); }
+
+.pillar-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.pillar h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.pillar p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* FEATURE STRIP - oyun */
+.strip {
+  padding: 100px 22px;
+  background: var(--bg);
+}
+
+.strip-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.strip-text .eyebrow { margin-bottom: 12px; }
+
+.strip-text h2 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  color: var(--text);
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.strip-text p {
+  font-size: 15px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* TERMINAL / MOCK */
+.mock {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.mock-top {
+  padding: 12px 18px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.mdot { width:11px; height:11px; border-radius:50%; }
+
+.mock-title {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-left: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mock-body {
+  padding: 20px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 2;
+}
+
+.t-prompt { color: #0071e3; }
+.t-cmd { color: var(--text); }
+.t-out { color: #8c8c8c; }
+.t-ok { color: #1e8c3a; }
+.t-warn { color: #b25000; }
+.t-err { color: #c0392b; }
+
+/* SECURITY STRIP */
+.strip-security {
+  padding: 100px 22px;
+  background: var(--bg2);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.tool-card {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 22px 20px;
+  transition: border-color 0.2s;
+}
+.tool-card:hover { border-color: var(--border); }
+
+.tool-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.tool-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.tool-desc { font-size: 12px; color: var(--text2); font-weight: 300; }
+
+.warning-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff8ec;
+  border: 0.5px solid #f5d08a;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #7d4e00;
+}
+
+/* APPS */
+.apps-section {
+  padding: 100px 22px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  max-width: 760px;
+  margin: 50px auto 0;
+}
+
+.app-card {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 20px 10px 16px;
+  text-align: center;
+  transition: border-color 0.2s;
+  cursor: default;
+}
+.app-card:hover { border-color: var(--border); }
+.app-icon { font-size: 26px; display: block; margin-bottom: 8px; }
+.app-name { font-size: 12px; font-weight: 500; color: var(--text); display: block; }
+.app-cat { font-size: 11px; color: var(--text3); display: block; margin-top: 2px; }
+
+/* SPECS */
+.specs-section {
+  padding: 100px 22px;
+  background: var(--bg2);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 980px;
+  margin: 50px auto 0;
+}
+
+.spec-row {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.spec-label { font-size: 14px; color: var(--text2); }
+.spec-val { font-size: 14px; font-weight: 500; color: var(--text); }
+
+/* INSTALL */
+.install-section {
+  padding: 100px 22px;
+  background: var(--bg);
+}
+
+.install-steps {
+  max-width: 640px;
+  margin: 50px auto 0;
+}
+
+.install-step {
+  display: flex;
+  gap: 22px;
+  padding-bottom: 36px;
+  position: relative;
+}
+
+.install-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-light);
+}
+
+.step-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.step-body h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+  padding-top: 5px;
+}
+
+.step-body p {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.code-block {
+  background: var(--bg);
+  border: 0.5px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.8;
+}
+.code-block .cm { color: var(--text3); }
+.code-block .kw { color: var(--blue); }
+
+/* BETA BANNER */
+.beta-banner {
+  background: #f0f6ff;
+  border-bottom: 0.5px solid #c8ddf7;
+  padding: 10px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #1251a3;
+  position: fixed;
+  top: 52px;
+  left: 0; right: 0;
+  z-index: 199;
+}
+
+.beta-banner strong { font-weight: 600; }
+.beta-banner a { color: var(--blue); text-decoration: none; }
+.beta-banner a:hover { text-decoration: underline; }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 0.5px solid var(--border-light);
+  padding: 48px 22px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.8;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* LANG SWITCHER */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 980px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.lang-btn:hover { background: var(--bg); color: var(--text); }
+.lang-btn .lang-flag { font-size: 15px; line-height: 1; }
+.lang-btn .lang-caret {
+  width: 10px; height: 10px;
+  opacity: 0.45;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.lang-btn.open .lang-caret { transform: rotate(180deg); }
+
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 210px;
+  background: rgba(251,251,253,0.96);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 0.5px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  padding: 6px;
+  display: none;
+  z-index: 300;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.lang-dropdown.open { display: block; animation: dropIn 0.18s ease; }
+
+@keyframes dropIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.lang-option:hover { background: var(--bg); }
+.lang-option.active { background: var(--blue-light); }
+.lang-option .lf { font-size: 18px; line-height: 1; flex-shrink: 0; }
+.lang-option .ln { font-size: 13px; color: var(--text); font-weight: 400; }
+.lang-option .lc { font-size: 11px; color: var(--text3); margin-left: auto; }
+.lang-option.active .ln { color: var(--blue); font-weight: 500; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .nav-links, .nav-dl { display: none; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .strip-inner { grid-template-columns: 1fr; gap: 40px; }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .specs-grid { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -1.5px; }
+  .lang-dropdown { right: -10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BETA BANNER -->
+<div class="beta-banner">
+  <span id="betaBannerText"><strong>Beta Sürümü</strong> — T_Os şu an geliştirme aşamasında. Geri bildirimlerinizi bekliyoruz. &nbsp;<a href="#kurulum">Erken erişim →</a></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    T_Os
+    <span class="beta-pill">Beta</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#oyun">Oyun</a></li>
+    <li><a href="#siber">Güvenlik</a></li>
+    <li><a href="#uygulamalar">Uygulamalar</a></li>
+    <li><a href="#kurulum">Kurulum</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-haspopup="listbox" aria-expanded="false">
+        <span class="lang-flag" id="currentFlag">🇹🇷</span>
+        <span id="currentLang">TR</span>
+        <svg class="lang-caret" id="langCaret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </button>
+      <div class="lang-dropdown" id="langDropdown" role="listbox">
+        <button class="lang-option active" onclick="setLang('TR','🇹🇷','tr')" role="option"><span class="lf">🇹🇷</span><span class="ln">Türkçe</span><span class="lc">TR</span></button>
+        <button class="lang-option" onclick="setLang('EN','🇬🇧','en')" role="option"><span class="lf">🇬🇧</span><span class="ln">English</span><span class="lc">EN</span></button>
+        <button class="lang-option" onclick="setLang('DE','🇩🇪','de')" role="option"><span class="lf">🇩🇪</span><span class="ln">Deutsch</span><span class="lc">DE</span></button>
+        <button class="lang-option" onclick="setLang('FR','🇫🇷','fr')" role="option"><span class="lf">🇫🇷</span><span class="ln">Français</span><span class="lc">FR</span></button>
+        <button class="lang-option" onclick="setLang('ES','🇪🇸','es')" role="option"><span class="lf">🇪🇸</span><span class="ln">Español</span><span class="lc">ES</span></button>
+        <button class="lang-option" onclick="setLang('IT','🇮🇹','it')" role="option"><span class="lf">🇮🇹</span><span class="ln">Italiano</span><span class="lc">IT</span></button>
+        <button class="lang-option" onclick="setLang('PT','🇧🇷','pt')" role="option"><span class="lf">🇧🇷</span><span class="ln">Português</span><span class="lc">PT</span></button>
+        <button class="lang-option" onclick="setLang('RU','🇷🇺','ru')" role="option"><span class="lf">🇷🇺</span><span class="ln">Русский</span><span class="lc">RU</span></button>
+        <button class="lang-option" onclick="setLang('AR','🇸🇦','ar')" role="option"><span class="lf">🇸🇦</span><span class="ln">العربية</span><span class="lc">AR</span></button>
+        <button class="lang-option" onclick="setLang('ZH','🇨🇳','zh')" role="option"><span class="lf">🇨🇳</span><span class="ln">中文</span><span class="lc">ZH</span></button>
+        <button class="lang-option" onclick="setLang('JA','🇯🇵','ja')" role="option"><span class="lf">🇯🇵</span><span class="ln">日本語</span><span class="lc">JA</span></button>
+        <button class="lang-option" onclick="setLang('KO','🇰🇷','ko')" role="option"><span class="lf">🇰🇷</span><span class="ln">한국어</span><span class="lc">KO</span></button>
+        <button class="lang-option" onclick="setLang('NL','🇳🇱','nl')" role="option"><span class="lf">🇳🇱</span><span class="ln">Nederlands</span><span class="lc">NL</span></button>
+        <button class="lang-option" onclick="setLang('PL','🇵🇱','pl')" role="option"><span class="lf">🇵🇱</span><span class="ln">Polski</span><span class="lc">PL</span></button>
+        <button class="lang-option" onclick="setLang('SV','🇸🇪','sv')" role="option"><span class="lf">🇸🇪</span><span class="ln">Svenska</span><span class="lc">SV</span></button>
+        <button class="lang-option" onclick="setLang('HI','🇮🇳','hi')" role="option"><span class="lf">🇮🇳</span><span class="ln">हिन्दी</span><span class="lc">HI</span></button>
+        <button class="lang-option" onclick="setLang('FA','🇮🇷','fa')" role="option"><span class="lf">🇮🇷</span><span class="ln">فارسی</span><span class="lc">FA</span></button>
+        <button class="lang-option" onclick="setLang('UK','🇺🇦','uk')" role="option"><span class="lf">🇺🇦</span><span class="ln">Українська</span><span class="lc">UK</span></button>
+        <button class="lang-option" onclick="setLang('ID','🇮🇩','id')" role="option"><span class="lf">🇮🇩</span><span class="ln">Bahasa Indonesia</span><span class="lc">ID</span></button>
+        <button class="lang-option" onclick="setLang('EL','🇬🇷','el')" role="option"><span class="lf">🇬🇷</span><span class="ln">Ελληνικά</span><span class="lc">EL</span></button>
+      </div>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="nav-dl" id="navDl">İndir</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:160px;">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    <span id="heroBadgeText">Ubuntu 24.04 LTS · KDE Plasma 6</span>
+  </div>
+  <h1 id="heroH1">Basit.<br>Güçlü.<br>Senin için.</h1>
+  <p class="hero-sub" id="heroSub">Linux'un tüm gücünü, hiçbir karmaşası olmadan. Oyun, günlük kullanım ve siber güvenlik tek bir yerde.</p>
+  <div class="hero-actions">
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="btn-blue" id="heroBtnDl">Ücretsiz İndir (Beta)</a>
+    <a href="#ozellikler" class="btn-text" id="heroBtnMore">Daha fazla bilgi ›</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-val" id="metaSize">~3.8 GB</span><span class="meta-label" id="metaSizeL">ISO boyutu</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaTime">5 dk</span><span class="meta-label" id="metaTimeL">Ortalama kurulum</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaSupport">2029</span><span class="meta-label" id="metaSupportL">Destek süresi</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaFree">Ücretsiz</span><span class="meta-label" id="metaFreeL">Sonsuza dek</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PILLARS -->
+<section class="pillars" id="ozellikler">
+  <div class="pillars-header reveal">
+    <p class="eyebrow" id="pillarsEyebrow">Neden T_Os?</p>
+    <h2 class="section-h2" id="pillarsH2">Her şey hazır.<br>Kutu açar gibi.</h2>
+    <p class="section-desc" id="pillarsDesc">Kurduğun anda çalışmaya hazır bir sistem. Sürücü aramak, eklenti kurmak, saatlerce terminal yazmak yok.</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <span class="pillar-icon">🎮</span>
+      <h3 id="p1h">Oyun için hazır</h3>
+      <p id="p1p">Steam, Lutris, GameMode ve Proton kurulu gelir. Windows oyunlarının büyük çoğunluğu hiç ayar yapmadan çalışır.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🔒</span>
+      <h3 id="p2h">Güvenlik araçları</h3>
+      <p id="p2p">Nmap, Wireshark, Metasploit gibi profesyonel araçlar dahil. Hem öğrenmek hem test etmek için hazır ortam.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">☀️</span>
+      <h3 id="p3h">Günlük kullanım</h3>
+      <p id="p3p">KDE Plasma masaüstü, tam ofis paketi, tarayıcı, medya araçları. Sabah açıp çalışmaya başlarsın.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OYUN -->
+<section class="strip" id="oyun">
+  <div class="strip-inner">
+    <div class="strip-text reveal">
+      <p class="eyebrow" id="gameEyebrow">Oyun</p>
+      <h2 id="gameH2">Linux'ta oyun<br>oynamak bu kadar<br>kolaydı.</h2>
+      <p id="gameP">Steam kutudan çıkar, Proton ile Windows oyunlarını çalıştırırsın. GameMode açık olan oyunda CPU ve GPU otomatik performans moduna geçer.</p>
+      <div class="tag-row">
+        <span class="tag">Steam + Proton</span>
+        <span class="tag">Lutris</span>
+        <span class="tag">GameMode</span>
+        <span class="tag">MangoHud</span>
+        <span class="tag">Vulkan</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="mock">
+        <div class="mock-top">
+          <div class="mdot" style="background:#ff5f57;"></div>
+          <div class="mdot" style="background:#febc2e;"></div>
+          <div class="mdot" style="background:#28c840;"></div>
+          <span class="mock-title">Konsole — T_Os</span>
+        </div>
+        <div class="mock-body">
+          <div><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ sudo apt install steam lutris gamemode</span></div>
+          <div class="t-out">Paketler indiriliyor... [████████] %100</div>
+          <div class="t-ok">✓ steam kuruldu</div>
+          <div class="t-ok">✓ lutris kuruldu</div>
+          <div class="t-ok">✓ gamemode kuruldu</div>
+          <div style="margin-top:6px;"><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ gamemoderun %command%</span></div>
+          <div class="t-out">» Performans modu aktif</div>
+          <div class="t-ok">» FPS: 144  GPU: %78  62°C</div>
+          <div style="margin-top:4px;"><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ _</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SİBER GÜVENLİK -->
+<section class="strip-security" id="siber">
+  <div style="max-width:980px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:0;">
+      <p class="eyebrow" id="secEyebrow">Siber Güvenlik</p>
+      <h2 class="section-h2" id="secH2">Öğren. Test et.<br>Geliş.</h2>
+      <p class="section-desc" id="secDesc">Kali kurmana gerek yok. T_Os'ta en yaygın güvenlik araçları hazır. CTF'den pentest'e her şey için uygun.</p>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tool-card">
+        <span class="tool-icon">🔍</span>
+        <div class="tool-name">Nmap</div>
+        <div class="tool-desc">Ağ tarama & port keşfi</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🦈</span>
+        <div class="tool-name">Wireshark</div>
+        <div class="tool-desc">Paket analizi & trafik izleme</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">💣</span>
+        <div class="tool-name">Metasploit</div>
+        <div class="tool-desc">Penetrasyon testi çerçevesi</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🔑</span>
+        <div class="tool-name">Hashcat</div>
+        <div class="tool-desc">Parola güvenlik testi</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">📡</span>
+        <div class="tool-name">Aircrack-ng</div>
+        <div class="tool-desc">WiFi güvenlik analizi</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🕵️</span>
+        <div class="tool-name">Burp Suite</div>
+        <div class="tool-desc">Web uygulama testi</div>
+      </div>
+    </div>
+    <div class="warning-note reveal">
+      <span>⚠️</span>
+      <span id="secWarn">Bu araçlar yalnızca kendi sistemlerinizde veya yasal izinle test yetkisi verilmiş ortamlarda kullanılmalıdır. İzinsiz kullanım suç teşkil eder.</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- UYGULAMALAR -->
+<section class="apps-section" id="uygulamalar">
+  <div class="reveal">
+    <p class="eyebrow" id="appsEyebrow">Uygulamalar</p>
+    <h2 class="section-h2" id="appsH2">Günlük hayatın<br>her şeyi dahil.</h2>
+    <p class="section-desc" style="margin:0 auto;" id="appsDesc">Kurunca önüne gelen hazır uygulamalar. Bir tane bile aramak zorunda değilsin.</p>
+  </div>
+  <div class="apps-grid reveal">
+    <div class="app-card"><span class="app-icon">🌐</span><span class="app-name">Firefox</span><span class="app-cat">Tarayıcı</span></div>
+    <div class="app-card"><span class="app-icon">📧</span><span class="app-name">Thunderbird</span><span class="app-cat">E-posta</span></div>
+    <div class="app-card"><span class="app-icon">📄</span><span class="app-name">LibreOffice</span><span class="app-cat">Ofis</span></div>
+    <div class="app-card"><span class="app-icon">🎵</span><span class="app-name">Elisa</span><span class="app-cat">Müzik</span></div>
+    <div class="app-card"><span class="app-icon">🎬</span><span class="app-name">VLC</span><span class="app-cat">Video</span></div>
+    <div class="app-card"><span class="app-icon">🖼️</span><span class="app-name">Gwenview</span><span class="app-cat">Fotoğraf</span></div>
+    <div class="app-card"><span class="app-icon">💾</span><span class="app-name">Dolphin</span><span class="app-cat">Dosyalar</span></div>
+    <div class="app-card"><span class="app-icon">📦</span><span class="app-name">Discover</span><span class="app-cat">Mağaza</span></div>
+    <div class="app-card"><span class="app-icon">🖥️</span><span class="app-name">Konsole</span><span class="app-cat">Terminal</span></div>
+    <div class="app-card"><span class="app-icon">🎮</span><span class="app-name">Steam</span><span class="app-cat">Oyun</span></div>
+    <div class="app-card"><span class="app-icon">⚙️</span><span class="app-name">KDE Ayarlar</span><span class="app-cat">Sistem</span></div>
+    <div class="app-card"><span class="app-icon">🛡️</span><span class="app-name">UFW</span><span class="app-cat">Güvenlik duvarı</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SPECS -->
+<section class="specs-section">
+  <div style="text-align:center;" class="reveal">
+    <p class="eyebrow" id="specsEyebrow">Teknik</p>
+    <h2 class="section-h2" id="specsH2">Altında ne var?</h2>
+  </div>
+  <div class="specs-grid reveal">
+    <div class="spec-row"><span class="spec-label">Temel dağıtım</span><span class="spec-val">Ubuntu 24.04 LTS</span></div>
+    <div class="spec-row"><span class="spec-label">Kernel</span><span class="spec-val">Linux 6.8 LTS</span></div>
+    <div class="spec-row"><span class="spec-label">Masaüstü</span><span class="spec-val">KDE Plasma 6</span></div>
+    <div class="spec-row"><span class="spec-label">Ekran yöneticisi</span><span class="spec-val">SDDM</span></div>
+    <div class="spec-row"><span class="spec-label">Dosya sistemi</span><span class="spec-val">ext4 / Btrfs</span></div>
+    <div class="spec-row"><span class="spec-label">Paket yöneticisi</span><span class="spec-val">APT + Flatpak</span></div>
+    <div class="spec-row"><span class="spec-label">Minimum RAM</span><span class="spec-val">4 GB (8 GB önerilir)</span></div>
+    <div class="spec-row"><span class="spec-label">Minimum depolama</span><span class="spec-val">25 GB</span></div>
+    <div class="spec-row"><span class="spec-label">Mimari</span><span class="spec-val">x86_64 (64-bit)</span></div>
+    <div class="spec-row"><span class="spec-label">Dil desteği</span><span class="spec-val">Türkçe dahil 50+ dil</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- KURULUM -->
+<section class="install-section" id="kurulum">
+  <div style="text-align:center;" class="reveal">
+    <p class="eyebrow" id="installEyebrow">Kurulum</p>
+    <h2 class="section-h2" id="installH2">5 adımda<br>T_Os senin.</h2>
+    <p class="section-desc" style="margin:0 auto;" id="installDesc">Linux kurmak hiç bu kadar kolay olmamıştı.</p>
+  </div>
+  <div class="install-steps">
+    <div class="install-step reveal">
+      <div class="step-circle">1</div>
+      <div class="step-body">
+        <h4 id="s1h">ISO dosyasını indir</h4>
+        <p id="s1p">Beta sürümünü aşağıdan indir. SHA256 ile doğrula.</p>
+        <div class="code-block"><span class="kw">sha256sum</span> T_Os-1.0-beta-amd64.iso</div>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">2</div>
+      <div class="step-body">
+        <h4 id="s2h">USB belleğe yaz</h4>
+        <p id="s2p">Balena Etcher (Windows/Mac/Linux) ile ISO'yu USB'ye yaz. En kolay yol.</p>
+        <div class="code-block"><span class="cm"># Ya da terminal ile:</span>
+<span class="kw">sudo dd</span> if=T_Os-1.0-beta-amd64.iso of=/dev/sdX bs=4M</div>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">3</div>
+      <div class="step-body">
+        <h4 id="s3h">USB'den başlat</h4>
+        <p id="s3p">Bilgisayarı kapat, USB tak, aç. BIOS'ta F12 veya F2 ile USB'yi seç.</p>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">4</div>
+      <div class="step-body">
+        <h4 id="s4h">Kurulum sihirbazını takip et</h4>
+        <p id="s4p">Calamares sihirbazı seni adım adım yönlendirir. Dili, bölgeyi ve disk bölümünü seç.</p>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">5</div>
+      <div class="step-body">
+        <h4 id="s5h">Hazır!</h4>
+        <p id="s5p">USB'yi çıkar, yeniden başlat. Oyun araçları ve güvenlik yazılımları seni bekliyor.</p>
+        <div class="code-block"><span class="cm"># İlk güncelleme:</span>
+<span class="kw">sudo apt update</span> && <span class="kw">sudo apt upgrade</span> -y</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;" class="reveal">
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="btn-blue" id="dlBtn">T_Os Beta İndir</a>
+    <p style="font-size:13px;color:var(--text3);margin-top:14px;">v1.0 Beta · Ubuntu 24.04 LTS · ~3.8 GB</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T_Os <span class="beta-pill">Beta</span></div>
+  <p id="footerP1">Ubuntu 24.04 LTS tabanlı · KDE Plasma 6 · Açık kaynak · Ücretsiz</p>
+  <p style="margin-top:6px;" id="footerP2">Siber güvenlik araçlarını yalnızca yasal ve etik amaçlarla kullanın.</p>
+  <p style="margin-top:20px;color:#c7c7cc;font-size:12px;">Copyright © 2025 T_Os Project. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Language switcher
+const translations = {
+  tr: {
+    navDownload: 'İndir',
+    betaBanner: '<strong>Beta Sürümü</strong> — T_Os şu an geliştirme aşamasında. Geri bildirimlerinizi bekliyoruz. &nbsp;<a href="#kurulum">Erken erişim →</a>',
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+    heroH1: 'Basit.<br>Güçlü.<br>Senin için.',
+    heroSub: 'Linux\'un tüm gücünü, hiçbir karmaşası olmadan. Oyun, günlük kullanım ve siber güvenlik tek bir yerde.',
+    heroBtnDl: 'Ücretsiz İndir (Beta)',
+    heroBtnMore: 'Daha fazla bilgi ›',
+    metaSize: '~3.8 GB', metaSizeL: 'ISO boyutu',
+    metaTime: '5 dk', metaTimeL: 'Ortalama kurulum',
+    metaSupport: '2029', metaSupportL: 'Destek süresi',
+    metaFree: 'Ücretsiz', metaFreeL: 'Sonsuza dek',
+    pillarsEyebrow: 'Neden T_Os?',
+    pillarsH2: 'Her şey hazır.<br>Kutu açar gibi.',
+    pillarsDesc: 'Kurduğun anda çalışmaya hazır bir sistem. Sürücü aramak, eklenti kurmak, saatlerce terminal yazmak yok.',
+    p1h: 'Oyun için hazır', p1p: 'Steam, Lutris, GameMode ve Proton kurulu gelir. Windows oyunlarının büyük çoğunluğu hiç ayar yapmadan çalışır.',
+    p2h: 'Güvenlik araçları', p2p: 'Nmap, Wireshark, Metasploit gibi profesyonel araçlar dahil. Hem öğrenmek hem test etmek için hazır ortam.',
+    p3h: 'Günlük kullanım', p3p: 'KDE Plasma masaüstü, tam ofis paketi, tarayıcı, medya araçları. Sabah açıp çalışmaya başlarsın.',
+    gameEyebrow: 'Oyun', gameH2: 'Linux\'ta oyun<br>oynamak bu kadar<br>kolaydı.', gameP: 'Steam kutudan çıkar, Proton ile Windows oyunlarını çalıştırırsın. GameMode açık olan oyunda CPU ve GPU otomatik performans moduna geçer.',
+    secEyebrow: 'Siber Güvenlik', secH2: 'Öğren. Test et.<br>Geliş.', secDesc: 'Kali kurmana gerek yok. T_Os\'ta en yaygın güvenlik araçları hazır. CTF\'den pentest\'e her şey için uygun.',
+    secWarn: 'Bu araçlar yalnızca kendi sistemlerinizde veya yasal izinle test yetkisi verilmiş ortamlarda kullanılmalıdır. İzinsiz kullanım suç teşkil eder.',
+    appsEyebrow: 'Uygulamalar', appsH2: 'Günlük hayatın<br>her şeyi dahil.', appsDesc: 'Kurunca önüne gelen hazır uygulamalar. Bir tane bile aramak zorunda değilsin.',
+    specsEyebrow: 'Teknik', specsH2: 'Altında ne var?',
+    installEyebrow: 'Kurulum', installH2: '5 adımda<br>T_Os senin.', installDesc: 'Linux kurmak hiç bu kadar kolay olmamıştı.',
+    s1h: 'ISO dosyasını indir', s1p: 'Beta sürümünü aşağıdan indir. SHA256 ile doğrula.',
+    s2h: 'USB belleğe yaz', s2p: 'Balena Etcher (Windows/Mac/Linux) ile ISO\'yu USB\'ye yaz. En kolay yol.',
+    s3h: 'USB\'den başlat', s3p: 'Bilgisayarı kapat, USB tak, aç. BIOS\'ta F12 veya F2 ile USB\'yi seç.',
+    s4h: 'Kurulum sihirbazını takip et', s4p: 'Calamares sihirbazı seni adım adım yönlendirir. Dili, bölgeyi ve disk bölümünü seç.',
+    s5h: 'Hazır!', s5p: 'USB\'yi çıkar, yeniden başlat. Oyun araçları ve güvenlik yazılımları seni bekliyor.',
+    dlBtn: 'T_Os Beta İndir',
+    footerP1: 'Ubuntu 24.04 LTS tabanlı · KDE Plasma 6 · Açık kaynak · Ücretsiz',
+    footerP2: 'Siber güvenlik araçlarını yalnızca yasal ve etik amaçlarla kullanın.',
+  },
+  en: {
+    navDownload: 'Download',
+    betaBanner: '<strong>Beta Version</strong> — T_Os is currently in development. We welcome your feedback. &nbsp;<a href="#kurulum">Early access →</a>',
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+    heroH1: 'Simple.<br>Powerful.<br>For you.',
+    heroSub: 'All the power of Linux, without the complexity. Gaming, daily use, and cybersecurity in one place.',
+    heroBtnDl: 'Download Free (Beta)',
+    heroBtnMore: 'Learn more ›',
+    metaSize: '~3.8 GB', metaSizeL: 'ISO size',
+    metaTime: '5 min', metaTimeL: 'Average install',
+    metaSupport: '2029', metaSupportL: 'Support until',
+    metaFree: 'Free', metaFreeL: 'Forever',
+    pillarsEyebrow: 'Why T_Os?',
+    pillarsH2: 'Everything ready.<br>Right out of the box.',
+    pillarsDesc: 'A system ready to work the moment you install it. No driver hunting, no plugins, no hours at the terminal.',
+    p1h: 'Gaming ready', p1p: 'Steam, Lutris, GameMode and Proton come pre-installed. Most Windows games run without any configuration.',
+    p2h: 'Security tools', p2p: 'Professional tools like Nmap, Wireshark and Metasploit included. A ready environment to learn and test.',
+    p3h: 'Daily use', p3p: 'KDE Plasma desktop, full office suite, browser, media tools. Open it in the morning and get to work.',
+    gameEyebrow: 'Gaming', gameH2: 'Gaming on Linux<br>was never this<br>easy.', gameP: 'Steam comes out of the box, run Windows games with Proton. When GameMode is on, CPU and GPU automatically switch to performance mode.',
+    secEyebrow: 'Cybersecurity', secH2: 'Learn. Test.<br>Grow.', secDesc: 'No need to install Kali. T_Os comes with the most popular security tools. Suitable for everything from CTF to pentest.',
+    secWarn: 'These tools must only be used on your own systems or in environments where you have legal permission to test. Unauthorized use is a crime.',
+    appsEyebrow: 'Applications', appsH2: 'Everything for<br>daily life included.', appsDesc: 'Apps ready when you install. You don\'t need to search for a single one.',
+    specsEyebrow: 'Technical', specsH2: 'What\'s under the hood?',
+    installEyebrow: 'Installation', installH2: 'T_Os in<br>5 steps.', installDesc: 'Installing Linux has never been this easy.',
+    s1h: 'Download the ISO', s1p: 'Download the beta from below. Verify with SHA256.',
+    s2h: 'Write to USB', s2p: 'Use Balena Etcher (Windows/Mac/Linux) to write the ISO to USB. Easiest way.',
+    s3h: 'Boot from USB', s3p: 'Shut down, plug in USB, turn on. Select USB with F12 or F2 in BIOS.',
+    s4h: 'Follow the installer', s4p: 'The Calamares wizard guides you step by step. Select language, region and disk partition.',
+    s5h: 'Done!', s5p: 'Eject USB, restart. Gaming tools and security software are waiting.',
+    dlBtn: 'Download T_Os Beta',
+    footerP1: 'Based on Ubuntu 24.04 LTS · KDE Plasma 6 · Open source · Free',
+    footerP2: 'Use cybersecurity tools only for legal and ethical purposes.',
+  },
+  de: {
+    navDownload: 'Herunterladen',
+    betaBanner: '<strong>Beta-Version</strong> — T_Os befindet sich in der Entwicklung. Wir freuen uns über Ihr Feedback. &nbsp;<a href="#kurulum">Früher Zugang →</a>',
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+    heroH1: 'Einfach.<br>Leistungsstark.<br>Für dich.',
+    heroSub: 'Die volle Kraft von Linux, ohne die Komplexität. Gaming, Alltag und Cybersicherheit an einem Ort.',
+    heroBtnDl: 'Kostenlos herunterladen (Beta)',
+    heroBtnMore: 'Mehr erfahren ›',
+    metaSize: '~3,8 GB', metaSizeL: 'ISO-Größe',
+    metaTime: '5 Min', metaTimeL: 'Ø Installation',
+    metaSupport: '2029', metaSupportL: 'Support bis',
+    metaFree: 'Kostenlos', metaFreeL: 'Für immer',
+    pillarsEyebrow: 'Warum T_Os?',
+    pillarsH2: 'Alles bereit.<br>Direkt aus der Box.',
+    pillarsDesc: 'Ein System, das sofort nach der Installation einsatzbereit ist. Kein Treibersuchen, keine Stunden am Terminal.',
+    p1h: 'Gaming-fertig', p1p: 'Steam, Lutris, GameMode und Proton vorinstalliert. Die meisten Windows-Spiele laufen ohne Konfiguration.',
+    p2h: 'Sicherheitstools', p2p: 'Professionelle Tools wie Nmap, Wireshark und Metasploit inklusive. Fertige Umgebung zum Lernen und Testen.',
+    p3h: 'Tägliche Nutzung', p3p: 'KDE Plasma Desktop, volles Office-Paket, Browser, Medientools. Morgens öffnen und loslegen.',
+    gameEyebrow: 'Gaming', gameH2: 'Gaming unter Linux<br>war noch nie<br>so einfach.', gameP: 'Steam kommt vorinstalliert, Windows-Spiele laufen mit Proton. GameMode schaltet CPU und GPU automatisch in den Leistungsmodus.',
+    secEyebrow: 'Cybersicherheit', secH2: 'Lernen. Testen.<br>Wachsen.', secDesc: 'Kein Kali nötig. T_Os enthält die beliebtesten Sicherheitstools. Für alles von CTF bis Pentest geeignet.',
+    secWarn: 'Diese Tools dürfen nur auf eigenen Systemen oder in Umgebungen mit ausdrücklicher Testerlaubnis verwendet werden. Unbefugte Nutzung ist strafbar.',
+    appsEyebrow: 'Anwendungen', appsH2: 'Alles für den<br>Alltag dabei.', appsDesc: 'Apps sind bei der Installation bereit. Du musst keine einzige suchen.',
+    specsEyebrow: 'Technik', specsH2: 'Was steckt drin?',
+    installEyebrow: 'Installation', installH2: 'T_Os in<br>5 Schritten.', installDesc: 'Linux installieren war noch nie so einfach.',
+    s1h: 'ISO herunterladen', s1p: 'Lade die Beta unten herunter. Mit SHA256 verifizieren.',
+    s2h: 'Auf USB schreiben', s2p: 'Balena Etcher (Win/Mac/Linux) verwenden. Einfachste Methode.',
+    s3h: 'Von USB booten', s3p: 'Herunterfahren, USB einstecken, einschalten. Im BIOS USB mit F12 oder F2 auswählen.',
+    s4h: 'Installer folgen', s4p: 'Der Calamares-Assistent führt dich Schritt für Schritt. Sprache, Region und Partition wählen.',
+    s5h: 'Fertig!', s5p: 'USB entfernen, neu starten. Gaming-Tools und Sicherheitssoftware warten.',
+    dlBtn: 'T_Os Beta herunterladen',
+    footerP1: 'Basiert auf Ubuntu 24.04 LTS · KDE Plasma 6 · Open Source · Kostenlos',
+    footerP2: 'Cybersicherheitstools nur für legale und ethische Zwecke verwenden.',
+  },
+  fr: {
+    navDownload: 'Télécharger',
+    betaBanner: '<strong>Version Bêta</strong> — T_Os est en cours de développement. Vos retours sont bienvenus. &nbsp;<a href="#kurulum">Accès anticipé →</a>',
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+    heroH1: 'Simple.<br>Puissant.<br>Pour vous.',
+    heroSub: 'Toute la puissance de Linux, sans la complexité. Jeux, usage quotidien et cybersécurité au même endroit.',
+    heroBtnDl: 'Télécharger gratuitement (Bêta)',
+    heroBtnMore: 'En savoir plus ›',
+    metaSize: '~3,8 Go', metaSizeL: 'Taille ISO',
+    metaTime: '5 min', metaTimeL: 'Installation moy.',
+    metaSupport: '2029', metaSupportL: 'Support jusqu\'à',
+    metaFree: 'Gratuit', metaFreeL: 'Pour toujours',
+    pillarsEyebrow: 'Pourquoi T_Os ?',
+    pillarsH2: 'Tout est prêt.<br>Dès le déballage.',
+    pillarsDesc: 'Un système prêt à l\'emploi dès l\'installation. Plus besoin de chercher des pilotes ou de passer des heures au terminal.',
+    p1h: 'Prêt pour les jeux', p1p: 'Steam, Lutris, GameMode et Proton préinstallés. La plupart des jeux Windows fonctionnent sans configuration.',
+    p2h: 'Outils de sécurité', p2p: 'Outils professionnels comme Nmap, Wireshark et Metasploit inclus. Environnement prêt pour apprendre et tester.',
+    p3h: 'Usage quotidien', p3p: 'Bureau KDE Plasma, suite bureautique complète, navigateur, outils multimédia. Ouvrez le matin et travaillez.',
+    gameEyebrow: 'Jeux', gameH2: 'Jouer sous Linux<br>n\'a jamais été<br>aussi simple.', gameP: 'Steam est préinstallé, jouez aux jeux Windows avec Proton. GameMode passe automatiquement le CPU et GPU en mode performance.',
+    secEyebrow: 'Cybersécurité', secH2: 'Apprendre. Tester.<br>Progresser.', secDesc: 'Pas besoin de Kali. T_Os intègre les outils de sécurité les plus populaires. Adapté du CTF au pentest.',
+    secWarn: 'Ces outils ne doivent être utilisés que sur vos propres systèmes ou dans des environnements avec autorisation légale. L\'utilisation non autorisée est un délit.',
+    appsEyebrow: 'Applications', appsH2: 'Tout pour<br>le quotidien inclus.', appsDesc: 'Les apps sont prêtes à l\'installation. Pas besoin d\'en chercher une seule.',
+    specsEyebrow: 'Technique', specsH2: 'Qu\'y a-t-il dessous ?',
+    installEyebrow: 'Installation', installH2: 'T_Os en<br>5 étapes.', installDesc: 'Installer Linux n\'a jamais été aussi facile.',
+    s1h: 'Télécharger l\'ISO', s1p: 'Téléchargez la bêta ci-dessous. Vérifiez avec SHA256.',
+    s2h: 'Écrire sur USB', s2p: 'Utilisez Balena Etcher (Win/Mac/Linux). Méthode la plus simple.',
+    s3h: 'Démarrer depuis USB', s3p: 'Éteignez, branchez la clé USB, allumez. Sélectionnez USB avec F12 ou F2 dans le BIOS.',
+    s4h: 'Suivre l\'installateur', s4p: 'L\'assistant Calamares vous guide pas à pas. Choisissez langue, région et partition.',
+    s5h: 'Terminé !', s5p: 'Retirez la clé USB, redémarrez. Les outils de jeu et de sécurité vous attendent.',
+    dlBtn: 'Télécharger T_Os Bêta',
+    footerP1: 'Basé sur Ubuntu 24.04 LTS · KDE Plasma 6 · Open source · Gratuit',
+    footerP2: 'Utilisez les outils de cybersécurité uniquement à des fins légales et éthiques.',
+  },
+  es: {
+    navDownload: 'Descargar',
+    betaBanner: '<strong>Versión Beta</strong> — T_Os está en desarrollo. Bienvenidos vuestros comentarios. &nbsp;<a href="#kurulum">Acceso anticipado →</a>',
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+    heroH1: 'Simple.<br>Potente.<br>Para ti.',
+    heroSub: 'Todo el poder de Linux, sin la complejidad. Juegos, uso diario y ciberseguridad en un solo lugar.',
+    heroBtnDl: 'Descargar gratis (Beta)',
+    heroBtnMore: 'Más información ›',
+    metaSize: '~3,8 GB', metaSizeL: 'Tamaño ISO',
+    metaTime: '5 min', metaTimeL: 'Instalación media',
+    metaSupport: '2029', metaSupportL: 'Soporte hasta',
+    metaFree: 'Gratis', metaFreeL: 'Para siempre',
+    pillarsEyebrow: '¿Por qué T_Os?',
+    pillarsH2: 'Todo listo.<br>Directo de la caja.',
+    pillarsDesc: 'Un sistema listo para usar desde el momento de la instalación. Sin buscar controladores ni horas en la terminal.',
+    p1h: 'Listo para juegos', p1p: 'Steam, Lutris, GameMode y Proton preinstalados. La mayoría de juegos de Windows funcionan sin configuración.',
+    p2h: 'Herramientas de seguridad', p2p: 'Herramientas profesionales como Nmap, Wireshark y Metasploit incluidas. Entorno listo para aprender y probar.',
+    p3h: 'Uso diario', p3p: 'Escritorio KDE Plasma, suite ofimática completa, navegador, herramientas multimedia. Ábrelo por la mañana y ponte a trabajar.',
+    gameEyebrow: 'Juegos', gameH2: 'Jugar en Linux<br>nunca fue<br>tan fácil.', gameP: 'Steam viene preinstalado, ejecuta juegos de Windows con Proton. GameMode pone automáticamente CPU y GPU en modo rendimiento.',
+    secEyebrow: 'Ciberseguridad', secH2: 'Aprende. Prueba.<br>Crece.', secDesc: 'No necesitas Kali. T_Os incluye las herramientas de seguridad más populares. Apto para todo, de CTF a pentest.',
+    secWarn: 'Estas herramientas solo deben usarse en sus propios sistemas o entornos con permiso legal de prueba. El uso no autorizado es delito.',
+    appsEyebrow: 'Aplicaciones', appsH2: 'Todo para<br>el día a día incluido.', appsDesc: 'Las apps están listas al instalar. No necesitas buscar ninguna.',
+    specsEyebrow: 'Técnico', specsH2: '¿Qué hay debajo?',
+    installEyebrow: 'Instalación', installH2: 'T_Os en<br>5 pasos.', installDesc: 'Instalar Linux nunca fue tan fácil.',
+    s1h: 'Descargar la ISO', s1p: 'Descarga la beta abajo. Verifica con SHA256.',
+    s2h: 'Escribir en USB', s2p: 'Usa Balena Etcher (Win/Mac/Linux). El método más fácil.',
+    s3h: 'Arrancar desde USB', s3p: 'Apaga, conecta el USB, enciende. Selecciona USB con F12 o F2 en la BIOS.',
+    s4h: 'Seguir el instalador', s4p: 'El asistente Calamares te guía paso a paso. Elige idioma, región y partición.',
+    s5h: '¡Listo!', s5p: 'Retira el USB, reinicia. Las herramientas de juego y seguridad te esperan.',
+    dlBtn: 'Descargar T_Os Beta',
+    footerP1: 'Basado en Ubuntu 24.04 LTS · KDE Plasma 6 · Código abierto · Gratis',
+    footerP2: 'Usa las herramientas de ciberseguridad solo con fines legales y éticos.',
+  }
+};
+
+// For languages without full translation, fall back to English
+['it','pt','ru','ar','zh','ja','ko','nl','pl','sv','hi','fa','uk','id','el'].forEach(code => {
+  translations[code] = {...translations['en'],
+    heroBadge: 'Ubuntu 24.04 LTS · KDE Plasma 6',
+  };
+});
+
+function toggleLang() {
+  const btn = document.getElementById('langBtn');
+  const dd = document.getElementById('langDropdown');
+  const isOpen = dd.classList.contains('open');
+  dd.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.setAttribute('aria-expanded', !isOpen);
+}
+
+function setLang(code, flag, locale) {
+  // Update button
+  document.getElementById('currentFlag').textContent = flag;
+  document.getElementById('currentLang').textContent = code;
+  // Mark active
+  document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  // Close dropdown
+  document.getElementById('langDropdown').classList.remove('open');
+  document.getElementById('langBtn').classList.remove('open');
+  document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
+  // Apply translations
+  const t = translations[locale] || translations['en'];
+  const s = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  s('betaBannerText', t.betaBanner);
+  s('heroBadgeText', t.heroBadge);
+  s('heroH1', t.heroH1);
+  s('heroSub', t.heroSub);
+  s('heroBtnDl', t.heroBtnDl);
+  s('heroBtnMore', t.heroBtnMore);
+  s('metaSize', t.metaSize); s('metaSizeL', t.metaSizeL);
+  s('metaTime', t.metaTime); s('metaTimeL', t.metaTimeL);
+  s('metaSupport', t.metaSupport); s('metaSupportL', t.metaSupportL);
+  s('metaFree', t.metaFree); s('metaFreeL', t.metaFreeL);
+  s('pillarsEyebrow', t.pillarsEyebrow); s('pillarsH2', t.pillarsH2); s('pillarsDesc', t.pillarsDesc);
+  s('p1h', t.p1h); s('p1p', t.p1p);
+  s('p2h', t.p2h); s('p2p', t.p2p);
+  s('p3h', t.p3h); s('p3p', t.p3p);
+  s('gameEyebrow', t.gameEyebrow); s('gameH2', t.gameH2); s('gameP', t.gameP);
+  s('secEyebrow', t.secEyebrow); s('secH2', t.secH2); s('secDesc', t.secDesc); s('secWarn', t.secWarn);
+  s('appsEyebrow', t.appsEyebrow); s('appsH2', t.appsH2); s('appsDesc', t.appsDesc);
+  s('specsEyebrow', t.specsEyebrow); s('specsH2', t.specsH2);
+  s('installEyebrow', t.installEyebrow); s('installH2', t.installH2); s('installDesc', t.installDesc);
+  s('s1h', t.s1h); s('s1p', t.s1p);
+  s('s2h', t.s2h); s('s2p', t.s2p);
+  s('s3h', t.s3h); s('s3p', t.s3p);
+  s('s4h', t.s4h); s('s4p', t.s4p);
+  s('s5h', t.s5h); s('s5p', t.s5p);
+  s('dlBtn', t.dlBtn);
+  s('navDl', t.navDownload);
+  s('footerP1', t.footerP1); s('footerP2', t.footerP2);
+  document.documentElement.lang = locale;
+  // RTL support for Arabic/Persian
+  document.body.style.direction = (locale === 'ar' || locale === 'fa') ? 'rtl' : 'ltr';
+}
+
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!document.getElementById('langSwitcher').contains(e.target)) {
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
