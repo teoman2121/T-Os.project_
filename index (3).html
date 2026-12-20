@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T_Os Linux</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --white: #ffffff;
+  --bg: #f5f5f7;
+  --bg2: #fbfbfd;
+  --text: #1d1d1f;
+  --text2: #6e6e73;
+  --text3: #aeaeb2;
+  --border: #d2d2d7;
+  --border-light: #e8e8ed;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-light: #e8f0fb;
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+body {
+  background: var(--bg2);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: rgba(251,251,253,0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.beta-pill {
+  background: var(--blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-dl {
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 980px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-dl:hover { background: var(--blue-hover); }
+
+/* SECTIONS */
+section { width: 100%; }
+.inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* HERO */
+.hero {
+  padding: 140px 22px 100px;
+  text-align: center;
+  background: var(--bg2);
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  letter-spacing: -0.1px;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -2.5px;
+  color: var(--text);
+  max-width: 700px;
+  margin: 0 auto 22px;
+}
+
+.hero-sub {
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: -0.2px;
+}
+.btn-blue:hover { background: var(--blue-hover); }
+
+.btn-text {
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: -0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.btn-text:hover { background: var(--blue-light); }
+
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  text-align: center;
+}
+.meta-val {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -1px;
+  display: block;
+}
+.meta-label {
+  font-size: 13px;
+  color: var(--text2);
+  display: block;
+  margin-top: 2px;
+}
+
+/* DIVIDER */
+.divider { border: none; border-top: 0.5px solid var(--border-light); }
+
+/* PILLARS */
+.pillars {
+  padding: 90px 22px;
+  background: var(--bg2);
+}
+
+.pillars-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.section-h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.section-desc {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border-light);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.pillar {
+  background: var(--white);
+  padding: 40px 32px;
+  transition: background 0.2s;
+}
+.pillar:hover { background: var(--bg); }
+
+.pillar-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.pillar h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.pillar p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* FEATURE STRIP - oyun */
+.strip {
+  padding: 100px 22px;
+  background: var(--bg);
+}
+
+.strip-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.strip-text .eyebrow { margin-bottom: 12px; }
+
+.strip-text h2 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  color: var(--text);
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.strip-text p {
+  font-size: 15px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* TERMINAL / MOCK */
+.mock {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.mock-top {
+  padding: 12px 18px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.mdot { width:11px; height:11px; border-radius:50%; }
+
+.mock-title {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-left: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mock-body {
+  padding: 20px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 2;
+}
+
+.t-prompt { color: #0071e3; }
+.t-cmd { color: var(--text); }
+.t-out { color: #8c8c8c; }
+.t-ok { color: #1e8c3a; }
+.t-warn { color: #b25000; }
+.t-err { color: #c0392b; }
+
+/* SECURITY STRIP */
+.strip-security {
+  padding: 100px 22px;
+  background: var(--bg2);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.tool-card {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 22px 20px;
+  transition: border-color 0.2s;
+}
+.tool-card:hover { border-color: var(--border); }
+
+.tool-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.tool-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.tool-desc { font-size: 12px; color: var(--text2); font-weight: 300; }
+
+.warning-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff8ec;
+  border: 0.5px solid #f5d08a;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #7d4e00;
+}
+
+/* APPS */
+.apps-section {
+  padding: 100px 22px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  max-width: 760px;
+  margin: 50px auto 0;
+}
+
+.app-card {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 20px 10px 16px;
+  text-align: center;
+  transition: border-color 0.2s;
+  cursor: default;
+}
+.app-card:hover { border-color: var(--border); }
+.app-icon { font-size: 26px; display: block; margin-bottom: 8px; }
+.app-name { font-size: 12px; font-weight: 500; color: var(--text); display: block; }
+.app-cat { font-size: 11px; color: var(--text3); display: block; margin-top: 2px; }
+
+/* SPECS */
+.specs-section {
+  padding: 100px 22px;
+  background: var(--bg2);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 980px;
+  margin: 50px auto 0;
+}
+
+.spec-row {
+  background: var(--white);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.spec-label { font-size: 14px; color: var(--text2); }
+.spec-val { font-size: 14px; font-weight: 500; color: var(--text); }
+
+/* INSTALL */
+.install-section {
+  padding: 100px 22px;
+  background: var(--bg);
+}
+
+.install-steps {
+  max-width: 640px;
+  margin: 50px auto 0;
+}
+
+.install-step {
+  display: flex;
+  gap: 22px;
+  padding-bottom: 36px;
+  position: relative;
+}
+
+.install-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-light);
+}
+
+.step-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.step-body h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+  padding-top: 5px;
+}
+
+.step-body p {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.code-block {
+  background: var(--bg);
+  border: 0.5px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.8;
+}
+.code-block .cm { color: var(--text3); }
+.code-block .kw { color: var(--blue); }
+
+/* BETA BANNER */
+.beta-banner {
+  background: #f0f6ff;
+  border-bottom: 0.5px solid #c8ddf7;
+  padding: 10px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #1251a3;
+  position: fixed;
+  top: 52px;
+  left: 0; right: 0;
+  z-index: 199;
+}
+
+.beta-banner strong { font-weight: 600; }
+.beta-banner a { color: var(--blue); text-decoration: none; }
+.beta-banner a:hover { text-decoration: underline; }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 0.5px solid var(--border-light);
+  padding: 48px 22px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.8;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* LANG SWITCHER */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 980px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.lang-btn:hover { background: var(--bg); color: var(--text); }
+.lang-btn .lang-flag { font-size: 15px; line-height: 1; }
+.lang-btn .lang-caret {
+  width: 10px; height: 10px;
+  opacity: 0.45;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.lang-btn.open .lang-caret { transform: rotate(180deg); }
+
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 210px;
+  background: rgba(251,251,253,0.96);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 0.5px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  padding: 6px;
+  display: none;
+  z-index: 300;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.lang-dropdown.open { display: block; animation: dropIn 0.18s ease; }
+
+@keyframes dropIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.lang-option:hover { background: var(--bg); }
+.lang-option.active { background: var(--blue-light); }
+.lang-option .lf { font-size: 18px; line-height: 1; flex-shrink: 0; }
+.lang-option .ln { font-size: 13px; color: var(--text); font-weight: 400; }
+.lang-option .lc { font-size: 11px; color: var(--text3); margin-left: auto; }
+.lang-option.active .ln { color: var(--blue); font-weight: 500; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .nav-links, .nav-dl { display: none; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .strip-inner { grid-template-columns: 1fr; gap: 40px; }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .specs-grid { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -1.5px; }
+  .lang-dropdown { right: -10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BETA BANNER -->
+<div class="beta-banner">
+  <span id="betaBannerText"><strong>İlk Beta Sürümü</strong> — Şu anda bu sayfada listelenen ekstra özellikler ve uygulamalar yok; ilk sürümde yalnızca temel 64 MB sistem bulunuyor. &nbsp;<a href="#kurulum">Erken erişim →</a></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    T_Os
+    <span class="beta-pill">Beta</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#oyun">Hız & Performans</a></li>
+    <li><a href="#siber">Güvenlik</a></li>
+    <li><a href="#uygulamalar">Uygulamalar</a></li>
+    <li><a href="#kurulum">Kurulum</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-haspopup="listbox" aria-expanded="false">
+        <span class="lang-flag" id="currentFlag">🇹🇷</span>
+        <span id="currentLang">TR</span>
+        <svg class="lang-caret" id="langCaret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </button>
+      <div class="lang-dropdown" id="langDropdown" role="listbox">
+        <button class="lang-option active" onclick="setLang('TR','🇹🇷','tr')" role="option"><span class="lf">🇹🇷</span><span class="ln">Türkçe</span><span class="lc">TR</span></button>
+        <button class="lang-option" onclick="setLang('EN','🇬🇧','en')" role="option"><span class="lf">🇬🇧</span><span class="ln">English</span><span class="lc">EN</span></button>
+        <button class="lang-option" onclick="setLang('DE','🇩🇪','de')" role="option"><span class="lf">🇩🇪</span><span class="ln">Deutsch</span><span class="lc">DE</span></button>
+        <button class="lang-option" onclick="setLang('FR','🇫🇷','fr')" role="option"><span class="lf">🇫🇷</span><span class="ln">Français</span><span class="lc">FR</span></button>
+        <button class="lang-option" onclick="setLang('ES','🇪🇸','es')" role="option"><span class="lf">🇪🇸</span><span class="ln">Español</span><span class="lc">ES</span></button>
+        <button class="lang-option" onclick="setLang('IT','🇮🇹','it')" role="option"><span class="lf">🇮🇹</span><span class="ln">Italiano</span><span class="lc">IT</span></button>
+        <button class="lang-option" onclick="setLang('PT','🇧🇷','pt')" role="option"><span class="lf">🇧🇷</span><span class="ln">Português</span><span class="lc">PT</span></button>
+        <button class="lang-option" onclick="setLang('RU','🇷🇺','ru')" role="option"><span class="lf">🇷🇺</span><span class="ln">Русский</span><span class="lc">RU</span></button>
+        <button class="lang-option" onclick="setLang('AR','🇸🇦','ar')" role="option"><span class="lf">🇸🇦</span><span class="ln">العربية</span><span class="lc">AR</span></button>
+        <button class="lang-option" onclick="setLang('ZH','🇨🇳','zh')" role="option"><span class="lf">🇨🇳</span><span class="ln">中文</span><span class="lc">ZH</span></button>
+        <button class="lang-option" onclick="setLang('JA','🇯🇵','ja')" role="option"><span class="lf">🇯🇵</span><span class="ln">日本語</span><span class="lc">JA</span></button>
+        <button class="lang-option" onclick="setLang('KO','🇰🇷','ko')" role="option"><span class="lf">🇰🇷</span><span class="ln">한국어</span><span class="lc">KO</span></button>
+        <button class="lang-option" onclick="setLang('NL','🇳🇱','nl')" role="option"><span class="lf">🇳🇱</span><span class="ln">Nederlands</span><span class="lc">NL</span></button>
+        <button class="lang-option" onclick="setLang('PL','🇵🇱','pl')" role="option"><span class="lf">🇵🇱</span><span class="ln">Polski</span><span class="lc">PL</span></button>
+        <button class="lang-option" onclick="setLang('SV','🇸🇪','sv')" role="option"><span class="lf">🇸🇪</span><span class="ln">Svenska</span><span class="lc">SV</span></button>
+        <button class="lang-option" onclick="setLang('HI','🇮🇳','hi')" role="option"><span class="lf">🇮🇳</span><span class="ln">हिन्दी</span><span class="lc">HI</span></button>
+        <button class="lang-option" onclick="setLang('FA','🇮🇷','fa')" role="option"><span class="lf">🇮🇷</span><span class="ln">فارسی</span><span class="lc">FA</span></button>
+        <button class="lang-option" onclick="setLang('UK','🇺🇦','uk')" role="option"><span class="lf">🇺🇦</span><span class="ln">Українська</span><span class="lc">UK</span></button>
+        <button class="lang-option" onclick="setLang('ID','🇮🇩','id')" role="option"><span class="lf">🇮🇩</span><span class="ln">Bahasa Indonesia</span><span class="lc">ID</span></button>
+        <button class="lang-option" onclick="setLang('EL','🇬🇷','el')" role="option"><span class="lf">🇬🇷</span><span class="ln">Ελληνικά</span><span class="lc">EL</span></button>
+      </div>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="nav-dl" id="navDl">İndir</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:160px;">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    <span id="heroBadgeText">TinyCore Tabanlı · 64-Bit (x86_64) · İlk Beta (Her Şey Henüz Yok)</span>
+  </div>
+  <h1 id="heroH1">Basit.<br>Güçlü.<br>Senin için.</h1>
+  <p class="hero-sub" id="heroSub">64 MB boyutunda TinyCore tabanlı 64-bit Linux. 64 MB RAM'e sığar, 2 çekirdeğe kadar destekler. Şu an daha beta aşamasında; ilk sürümde ekstra özellikler ve uygulamalar yok.</p>
+  <div class="hero-actions">
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="btn-blue" id="heroBtnDl">Ücretsiz İndir (Beta)</a>
+    <a href="#ozellikler" class="btn-text" id="heroBtnMore">Daha fazla bilgi ›</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-val" id="metaSize">64 MB</span><span class="meta-label" id="metaSizeL">Sistem boyutu</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaTime">64 MB</span><span class="meta-label" id="metaTimeL">RAM desteği</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaSupport">Min 2 GB</span><span class="meta-label" id="metaSupportL">Gerekli alan</span></div>
+    <div class="meta-item"><span class="meta-val" id="metaFree">2 Core</span><span class="meta-label" id="metaFreeL">İşlemci desteği</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PILLARS -->
+<section class="pillars" id="ozellikler">
+  <div class="pillars-header reveal">
+    <p class="eyebrow" id="pillarsEyebrow">Neden T_Os?</p>
+    <h2 class="section-h2" id="pillarsH2">İlk sürümde sade.<br>Daha betada.</h2>
+    <p class="section-desc" id="pillarsDesc">Şu anda her şey yok; daha ilk beta sürümündeyiz. Ekstra araçlar ve uygulamalar ilk sürümde yer almıyor, sadece temel 64 MB TinyCore tabanlı yapı bulunuyor.</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <span class="pillar-icon">⚡</span>
+      <h3 id="p1h">Temel 64 MB çekirdek</h3>
+      <p id="p1p">64 MB sistem boyutu ve 64 MB RAM'e kadar sığan yapı. 2 çekirdeğe kadar işlemcilerde çalışır. Şu an yalnızca temel sistem mevcut.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🔒</span>
+      <h3 id="p2h">Güvenlik araçları (Yok)</h3>
+      <p id="p2p">İlk beta sürümünde güvenlik ve test araçları henüz kurulu değil. İlerleyen sürümlerde kademeli olarak eklenecek.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">☀️</span>
+      <h3 id="p3h">Günlük uygulamalar (Yok)</h3>
+      <p id="p3p">İlk sürümde hazır masaüstü ve günlük kullanım uygulamaları yok. Daha betada olduğu için şu an sadece temel çekirdek var.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OYUN / HIZ -->
+<section class="strip" id="oyun">
+  <div class="strip-inner">
+    <div class="strip-text reveal">
+      <p class="eyebrow" id="gameEyebrow">Performans</p>
+      <h2 id="gameH2">64 MB RAM'de bile<br>anında tepki,<br>ilk sürümde sade.</h2>
+      <p id="gameP">TinyCore tabanlı 64-bit mimari sayesinde sistem belleği boşa harcanmaz. Şu an daha beta olduğu için ekstra paketler yok; sadece 64 MB RAM'e sığan ve 2 çekirdeğe kadar destek veren temel sistem çalışıyor.</p>
+      <div class="tag-row">
+        <span class="tag">TinyCore Taban</span>
+        <span class="tag">64 MB Boyut</span>
+        <span class="tag">64 MB RAM</span>
+        <span class="tag">Min 2 GB Alan</span>
+        <span class="tag">2 Core / 64-Bit</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="mock">
+        <div class="mock-top">
+          <div class="mdot" style="background:#ff5f57;"></div>
+          <div class="mdot" style="background:#febc2e;"></div>
+          <div class="mdot" style="background:#28c840;"></div>
+          <span class="mock-title">Terminal — T_Os (64-bit Beta)</span>
+        </div>
+        <div class="mock-body">
+          <div><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ uname -m && free -m</span></div>
+          <div class="t-out">Mimari: x86_64 (64-bit) · Çekirdek: 2 Core</div>
+          <div class="t-ok">✓ İmaj boyutu: 64 MB (TinyCore tabanlı)</div>
+          <div class="t-ok">✓ RAM hedefi: 64 MB'a kadar sığar</div>
+          <div class="t-ok">✓ Depolama: Minimum 2 GB gerekli</div>
+          <div style="margin-top:6px;"><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ status --beta</span></div>
+          <div class="t-warn">! Şu an her şey yok (İlk sürüm Beta)</div>
+          <div class="t-out">» Durum: Sadece temel sistem mevcut</div>
+          <div style="margin-top:4px;"><span class="t-prompt">tos@pc</span><span class="t-cmd"> ~ $ _</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SİBER GÜVENLİK -->
+<section class="strip-security" id="siber">
+  <div style="max-width:980px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:0;">
+      <p class="eyebrow" id="secEyebrow">Siber Güvenlik</p>
+      <h2 class="section-h2" id="secH2">İlk sürümde yok.<br>Daha betada.</h2>
+      <p class="section-desc" id="secDesc">Aşağıdaki güvenlik araçları şu anda ilk beta sürümünde bulunmuyor. İlerleyen sürümler için planlanıyor.</p>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tool-card">
+        <span class="tool-icon">🔍</span>
+        <div class="tool-name">Nmap</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🦈</span>
+        <div class="tool-name">Wireshark</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">💣</span>
+        <div class="tool-name">Metasploit</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🔑</span>
+        <div class="tool-name">Hashcat</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">📡</span>
+        <div class="tool-name">Aircrack-ng</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🕵️</span>
+        <div class="tool-name">Burp Suite</div>
+        <div class="tool-desc">İlk sürümde yok (Beta)</div>
+      </div>
+    </div>
+    <div class="warning-note reveal">
+      <span>⚠️</span>
+      <span id="secWarn">Not: Şu anda her şey yok, daha beta aşamasındayız. İlk sürümde yukarıdaki araçlar yer almıyor; ileride eklendiklerinde yalnızca yasal ve izinli testlerde kullanılmalıdır.</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- UYGULAMALAR -->
+<section class="apps-section" id="uygulamalar">
+  <div class="reveal">
+    <p class="eyebrow" id="appsEyebrow">Uygulamalar</p>
+    <h2 class="section-h2" id="appsH2">Şu anda yok.<br>İlk sürümde gelmiyor.</h2>
+    <p class="section-desc" style="margin:0 auto;" id="appsDesc">Daha betada olduğumuz için ilk sürümde ekstra uygulamalar yok. Aşağıdaki kategoriler gelecek sürümler için planlanmıştır.</p>
+  </div>
+  <div class="apps-grid reveal">
+    <div class="app-card"><span class="app-icon">🌐</span><span class="app-name">Tarayıcı</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">📧</span><span class="app-name">Posta</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">📄</span><span class="app-name">Belge</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">🎵</span><span class="app-name">Ses</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">🎬</span><span class="app-name">Oynatıcı</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">🖼️</span><span class="app-name">Görüntü</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">💾</span><span class="app-name">Dosyalar</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">📦</span><span class="app-name">Paketler</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">🖥️</span><span class="app-name">Terminal</span><span class="app-cat">Temel</span></div>
+    <div class="app-card"><span class="app-icon">🔧</span><span class="app-name">Tanılama</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">⚙️</span><span class="app-name">Ayarlar</span><span class="app-cat">İlk sürümde yok</span></div>
+    <div class="app-card"><span class="app-icon">🛡️</span><span class="app-name">Güvenlik</span><span class="app-cat">İlk sürümde yok</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SPECS -->
+<section class="specs-section">
+  <div style="text-align:center;" class="reveal">
+    <p class="eyebrow" id="specsEyebrow">Teknik</p>
+    <h2 class="section-h2" id="specsH2">Altında ne var?</h2>
+  </div>
+  <div class="specs-grid reveal">
+    <div class="spec-row"><span class="spec-label">Temel dağıtım</span><span class="spec-val">TinyCore Tabanlı</span></div>
+    <div class="spec-row"><span class="spec-label">Sistem boyutu</span><span class="spec-val">64 MB</span></div>
+    <div class="spec-row"><span class="spec-label">RAM desteği</span><span class="spec-val">64 MB'a kadar sığar</span></div>
+    <div class="spec-row"><span class="spec-label">İşlemci desteği</span><span class="spec-val">2 Core'a kadar</span></div>
+    <div class="spec-row"><span class="spec-label">Mimari</span><span class="spec-val">64-bit (x86_64)</span></div>
+    <div class="spec-row"><span class="spec-label">Minimum depolama</span><span class="spec-val">2 GB</span></div>
+    <div class="spec-row"><span class="spec-label">Uygulamalar / Araçlar</span><span class="spec-val">İlk sürümde yok (Beta)</span></div>
+    <div class="spec-row"><span class="spec-label">Kurulum hedefi</span><span class="spec-val">Disk / USB / Sanal</span></div>
+    <div class="spec-row"><span class="spec-label">Sürüm durumu</span><span class="spec-val">İlk Beta (Her şey henüz yok)</span></div>
+    <div class="spec-row"><span class="spec-label">Lisans</span><span class="spec-val">Ücretsiz</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- KURULUM -->
+<section class="install-section" id="kurulum">
+  <div style="text-align:center;" class="reveal">
+    <p class="eyebrow" id="installEyebrow">Kurulum</p>
+    <h2 class="section-h2" id="installH2">5 adımda<br>T_Os senin.</h2>
+    <p class="section-desc" style="margin:0 auto;" id="installDesc">Şu an daha ilk beta sürümündeyiz; ekstra uygulamalar ve araçlar yok. 64 MB 64-bit temel imajı indirip en az 2 GB alana kurabilirsin.</p>
+  </div>
+  <div class="install-steps">
+    <div class="install-step reveal">
+      <div class="step-circle">1</div>
+      <div class="step-body">
+        <h4 id="s1h">64-bit ISO dosyasını indir</h4>
+        <p id="s1p">64 MB TinyCore tabanlı 64-bit ilk beta dosyasını aşağıdan indir. SHA256 ile doğrula.</p>
+        <div class="code-block"><span class="kw">sha256sum</span> T_Os-1.0-beta-tinycore-x86_64.iso</div>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">2</div>
+      <div class="step-body">
+        <h4 id="s2h">USB belleğe yaz</h4>
+        <p id="s2p">Balena Etcher veya Rufus ile 64 MB 64-bit ISO dosyasını USB belleğe yaz.</p>
+        <div class="code-block"><span class="cm"># Ya da terminal ile:</span>
+<span class="kw">sudo dd</span> if=T_Os-1.0-beta-tinycore-x86_64.iso of=/dev/sdX bs=4M</div>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">3</div>
+      <div class="step-body">
+        <h4 id="s3h">USB'den başlat</h4>
+        <p id="s3p">64 MB RAM ve 2 core'a kadar işlemcili 64-bit cihazında USB'yi seçerek başlat.</p>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">4</div>
+      <div class="step-body">
+        <h4 id="s4h">En az 2 GB alana kur</h4>
+        <p id="s4p">Kurulum adımlarını izleyerek sistemi minimum 2 GB boş alana sahip disk veya bölüme kur.</p>
+      </div>
+    </div>
+    <div class="install-step reveal">
+      <div class="step-circle">5</div>
+      <div class="step-body">
+        <h4 id="s5h">Hazır! (İlk Beta)</h4>
+        <p id="s5p">USB'yi çıkar, yeniden başlat. Şu anda her şey yok, ilk sürümde yalnızca temel 64 MB 64-bit T_Os sistemi yüklüdür.</p>
+        <div class="code-block"><span class="cm"># Sistem bilgisi kontrolü:</span>
+<span class="kw">uname</span> -a && <span class="kw">free</span> -m</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;" class="reveal">
+    <a href="https://drive.google.com/drive/folders/1APIZeyLOv1o0acv9jrfCKH58brmu8Ph5" target="_blank" rel="noopener" class="btn-blue" id="dlBtn">T_Os Beta İndir</a>
+    <p style="font-size:13px;color:var(--text3);margin-top:14px;">v1.0 İlk Beta · Ekstra özellikler ilk sürümde yok · 64 MB · 64-Bit · 64 MB RAM · Min 2 GB · Max 2 Core</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T_Os <span class="beta-pill">Beta</span></div>
+  <p id="footerP1">64 MB TinyCore tabanlı · 64-bit · 64 MB RAM'e kadar · Min 2 GB alan · Max 2 Core · Ücretsiz</p>
+  <p style="margin-top:6px;" id="footerP2">Şu anda her şey yok — daha beta aşamasında olduğu için ekstra araç ve uygulamalar ilk sürümde bulunmuyor.</p>
+  <p style="margin-top:20px;color:#c7c7cc;font-size:12px;">Copyright © 2025 T_Os Project. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Language switcher
+const translations = {
+  tr: {
+    navDownload: 'İndir',
+    betaBanner: '<strong>İlk Beta Sürümü</strong> — Şu anda bu sayfada listelenen ekstra özellikler ve uygulamalar yok; ilk sürümde yalnızca temel 64 MB sistem bulunuyor. &nbsp;<a href="#kurulum">Erken erişim →</a>',
+    heroBadge: 'TinyCore Tabanlı · 64-Bit (x86_64) · İlk Beta (Her Şey Henüz Yok)',
+    heroH1: 'Basit.<br>Güçlü.<br>Senin için.',
+    heroSub: '64 MB boyutunda TinyCore tabanlı 64-bit Linux. 64 MB RAM\'e sığar, 2 çekirdeğe kadar destekler. Şu an daha beta aşamasında; ilk sürümde ekstra özellikler ve uygulamalar yok.',
+    heroBtnDl: 'Ücretsiz İndir (Beta)',
+    heroBtnMore: 'Daha fazla bilgi ›',
+    metaSize: '64 MB', metaSizeL: 'Sistem boyutu',
+    metaTime: '64 MB', metaTimeL: 'RAM desteği',
+    metaSupport: 'Min 2 GB', metaSupportL: 'Gerekli alan',
+    metaFree: '2 Core', metaFreeL: 'İşlemci desteği',
+    pillarsEyebrow: 'Neden T_Os?',
+    pillarsH2: 'İlk sürümde sade.<br>Daha betada.',
+    pillarsDesc: 'Şu anda her şey yok; daha ilk beta sürümündeyiz. Ekstra araçlar ve uygulamalar ilk sürümde yer almıyor, sadece temel 64 MB TinyCore tabanlı yapı bulunuyor.',
+    p1h: 'Temel 64 MB çekirdek', p1p: '64 MB sistem boyutu ve 64 MB RAM\'e kadar sığan yapı. 2 çekirdeğe kadar işlemcilerde çalışır. Şu an yalnızca temel sistem mevcut.',
+    p2h: 'Güvenlik araçları (Yok)', p2p: 'İlk beta sürümünde güvenlik ve test araçları henüz kurulu değil. İlerleyen sürümlerde kademeli olarak eklenecek.',
+    p3h: 'Günlük uygulamalar (Yok)', p3p: 'İlk sürümde hazır masaüstü ve günlük kullanım uygulamaları yok. Daha betada olduğu için şu an sadece temel çekirdek var.',
+    gameEyebrow: 'Performans', gameH2: '64 MB RAM\'de bile<br>anında tepki,<br>ilk sürümde sade.', gameP: 'TinyCore tabanlı 64-bit mimari sayesinde sistem belleği boşa harcanmaz. Şu an daha beta olduğu için ekstra paketler yok; sadece 64 MB RAM\'e sığan ve 2 çekirdeğe kadar destek veren temel sistem çalışıyor.',
+    secEyebrow: 'Siber Güvenlik', secH2: 'İlk sürümde yok.<br>Daha betada.', secDesc: 'Aşağıdaki güvenlik araçları şu anda ilk beta sürümünde bulunmuyor. İlerleyen sürümler için planlanıyor.',
+    secWarn: 'Not: Şu anda her şey yok, daha beta aşamasındayız. İlk sürümde yukarıdaki araçlar yer almıyor; ileride eklendiklerinde yalnızca yasal ve izinli testlerde kullanılmalıdır.',
+    appsEyebrow: 'Uygulamalar', appsH2: 'Şu anda yok.<br>İlk sürümde gelmiyor.', appsDesc: 'Daha betada olduğumuz için ilk sürümde ekstra uygulamalar yok. Aşağıdaki kategoriler gelecek sürümler için planlanmıştır.',
+    specsEyebrow: 'Teknik', specsH2: 'Altında ne var?',
+    installEyebrow: 'Kurulum', installH2: '5 adımda<br>T_Os senin.', installDesc: 'Şu an daha ilk beta sürümündeyiz; ekstra uygulamalar ve araçlar yok. 64 MB 64-bit temel imajı indirip en az 2 GB alana kurabilirsin.',
+    s1h: '64-bit ISO dosyasını indir', s1p: '64 MB TinyCore tabanlı 64-bit ilk beta dosyasını aşağıdan indir. SHA256 ile doğrula.',
+    s2h: 'USB belleğe yaz', s2p: 'Balena Etcher veya Rufus ile 64 MB 64-bit ISO dosyasını USB belleğe yaz.',
+    s3h: 'USB\'den başlat', s3p: '64 MB RAM ve 2 core\'a kadar işlemcili 64-bit cihazında USB\'yi seçerek başlat.',
+    s4h: 'En az 2 GB alana kur', s4p: 'Kurulum adımlarını izleyerek sistemi minimum 2 GB boş alana sahip disk veya bölüme kur.',
+    s5h: 'Hazır! (İlk Beta)', s5p: 'USB\'yi çıkar, yeniden başlat. Şu anda her şey yok, ilk sürümde yalnızca temel 64 MB 64-bit T_Os sistemi yüklüdür.',
+    dlBtn: 'T_Os Beta İndir',
+    footerP1: '64 MB TinyCore tabanlı · 64-bit · 64 MB RAM\'e kadar · Min 2 GB alan · Max 2 Core · Ücretsiz',
+    footerP2: 'Şu anda her şey yok — daha beta aşamasında olduğu için ekstra araç ve uygulamalar ilk sürümde bulunmuyor.',
+  },
+  en: {
+    navDownload: 'Download',
+    betaBanner: '<strong>First Beta Version</strong> — Extra features and apps listed on this page are not available yet; the first release only includes the base 64 MB system. &nbsp;<a href="#kurulum">Early access →</a>',
+    heroBadge: 'TinyCore-Based · 64-Bit (x86_64) · First Beta (Not Everything Yet)',
+    heroH1: 'Simple.<br>Powerful.<br>For you.',
+    heroSub: 'A 64 MB TinyCore-based 64-bit Linux. Fits down to 64 MB RAM and supports up to 2 CPU cores. Currently in beta; extra features and apps are not in the first release.',
+    heroBtnDl: 'Download Free (Beta)',
+    heroBtnMore: 'Learn more ›',
+    metaSize: '64 MB', metaSizeL: 'System size',
+    metaTime: '64 MB', metaTimeL: 'RAM support',
+    metaSupport: 'Min 2 GB', metaSupportL: 'Required space',
+    metaFree: '2 Core', metaFreeL: 'CPU support',
+    pillarsEyebrow: 'Why T_Os?',
+    pillarsH2: 'Minimal in v1.<br>Still in beta.',
+    pillarsDesc: 'Not everything is available yet; we are in the first beta release. Extra tools and apps are not included in the first version, only the base 64 MB TinyCore-based system.',
+    p1h: 'Base 64 MB core', p1p: '64 MB image size fitting down to 64 MB RAM. Supports up to 2 CPU cores. Only the base system is currently included.',
+    p2h: 'Security tools (Not yet)', p2p: 'Security and testing tools are not pre-installed in the first beta. They will be added gradually in later releases.',
+    p3h: 'Daily apps (Not yet)', p3p: 'Desktop and daily use apps are not included in the first release. Being in beta, only the core system is currently present.',
+    gameEyebrow: 'Performance', gameH2: 'Instant response<br>in 64 MB RAM,<br>minimal in v1.', gameP: 'The 64-bit TinyCore-based architecture keeps memory usage minimal. As it is still in beta, extra packages are not included; only the base system runs.',
+    secEyebrow: 'Cybersecurity', secH2: 'Not in first release.<br>Still in beta.', secDesc: 'The security tools below are not included in the first beta release. They are planned for future versions.',
+    secWarn: 'Note: Not everything is available yet; we are still in beta. The tools above are not in the first release and must only be used legally once added.',
+    appsEyebrow: 'Applications', appsH2: 'Not available yet.<br>Not in first release.', appsDesc: 'Because we are still in beta, extra apps are not included in the first release. Categories below are planned for later versions.',
+    specsEyebrow: 'Technical', specsH2: 'What\'s under the hood?',
+    installEyebrow: 'Installation', installH2: 'T_Os in<br>5 steps.', installDesc: 'Currently in first beta; extra apps and tools are not included yet. Download the base 64 MB 64-bit image and install on at least 2 GB space.',
+    s1h: 'Download the 64-bit ISO', s1p: 'Download the 64 MB TinyCore-based 64-bit first beta below. Verify with SHA256.',
+    s2h: 'Write to USB', s2p: 'Use Balena Etcher or Rufus to write the 64 MB 64-bit ISO to a USB drive.',
+    s3h: 'Boot from USB', s3p: 'Boot from USB on your 64-bit machine with 64 MB RAM and up to 2 CPU cores.',
+    s4h: 'Install to at least 2 GB space', s4p: 'Follow the setup steps to install onto a drive or partition with at least 2 GB free space.',
+    s5h: 'Done! (First Beta)', s5p: 'Eject USB and reboot. Not everything is included yet; only the base 64 MB 64-bit T_Os system is installed in this first release.',
+    dlBtn: 'Download T_Os Beta',
+    footerP1: '64 MB TinyCore-based · 64-bit · Down to 64 MB RAM · Min 2 GB space · Max 2 Core · Free',
+    footerP2: 'Not everything is available yet — extra tools and apps are not included in the first beta release.',
+  },
+  de: {
+    navDownload: 'Herunterladen',
+    betaBanner: '<strong>Erste Beta-Version</strong> — Zusätzliche Funktionen und Apps sind noch nicht enthalten; die erste Version enthält nur das 64 MB Basissystem. &nbsp;<a href="#kurulum">Früher Zugang →</a>',
+    heroBadge: 'TinyCore-Basiert · 64-Bit (x86_64) · Erste Beta (Noch nicht alles da)',
+    heroH1: 'Einfach.<br>Leistungsstark.<br>Für dich.',
+    heroSub: '64 MB TinyCore-basiertes 64-Bit Linux. Passt bis 64 MB RAM und bis zu 2 Kerne. Aktuell in der Beta; zusätzliche Funktionen und Apps fehlen in der ersten Version.',
+    heroBtnDl: 'Kostenlos herunterladen (Beta)',
+    heroBtnMore: 'Mehr erfahren ›',
+    metaSize: '64 MB', metaSizeL: 'Systemgröße',
+    metaTime: '64 MB', metaTimeL: 'RAM-Support',
+    metaSupport: 'Min. 2 GB', metaSupportL: 'Benötigter Platz',
+    metaFree: '2 Kerne', metaFreeL: 'CPU-Support',
+    pillarsEyebrow: 'Warum T_Os?',
+    pillarsH2: 'Schlicht in v1.<br>Noch in der Beta.',
+    pillarsDesc: 'Aktuell ist noch nicht alles dabei; wir sind in der ersten Beta. Zusätzliche Tools und Apps fehlen in der ersten Version.',
+    p1h: '64 MB Basiskern', p1p: '64 MB Größe bis hinab zu 64 MB RAM und bis zu 2 Kerne. Aktuell nur das Basissystem.',
+    p2h: 'Sicherheitstools (Fehlen)', p2p: 'In der ersten Beta noch nicht vorinstalliert. Werden in späteren Versionen ergänzt.',
+    p3h: 'Alltags-Apps (Fehlen)', p3p: 'In der ersten Version nicht enthalten. Da es eine Beta ist, gibt es aktuell nur den Kern.',
+    gameEyebrow: 'Leistung', gameH2: 'Sofortige Reaktion<br>in 64 MB RAM,<br>schlicht in v1.', gameP: 'Die 64-Bit TinyCore-Architektur spart Speicher. Da es eine Beta ist, fehlen Zusatzpakete.',
+    secEyebrow: 'Cybersicherheit', secH2: 'Nicht in v1.<br>Noch in der Beta.', secDesc: 'Die Sicherheitstools unten sind in der ersten Beta noch nicht enthalten.',
+    secWarn: 'Hinweis: Noch ist nicht alles da, wir sind in der Beta. Die Tools oben fehlen in der ersten Version.',
+    appsEyebrow: 'Anwendungen', appsH2: 'Noch nicht da.<br>Nicht in v1.', appsDesc: 'Da wir noch in der Beta sind, fehlen zusätzliche Apps in der ersten Version.',
+    specsEyebrow: 'Technik', specsH2: 'Was steckt drin?',
+    installEyebrow: 'Installation', installH2: 'T_Os in<br>5 Schritten.', installDesc: 'Aktuell erste Beta ohne Zusatz-Apps. Lade das 64 MB 64-Bit Image und installiere es auf mind. 2 GB.',
+    s1h: '64-Bit ISO herunterladen', s1p: '64 MB TinyCore-basiertes 64-Bit Beta-Image unten laden. Mit SHA256 prüfen.',
+    s2h: 'Auf USB schreiben', s2p: 'Mit Balena Etcher oder Rufus das 64 MB 64-Bit ISO auf USB schreiben.',
+    s3h: 'Von USB booten', s3p: 'Auf 64-Bit Gerät mit 64 MB RAM und bis zu 2 Kernen per USB starten.',
+    s4h: 'Auf mind. 2 GB installieren', s4p: 'Schritten folgen und auf Laufwerk oder Partition mit mindestens 2 GB freiem Platz installieren.',
+    s5h: 'Fertig! (Erste Beta)', s5p: 'USB entfernen und neu starten. Aktuell nur das 64 MB 64-Bit Basissystem.',
+    dlBtn: 'T_Os Beta herunterladen',
+    footerP1: '64 MB TinyCore-basiert · 64-Bit · Bis 64 MB RAM · Min. 2 GB Platz · Max. 2 Kerne · Kostenlos',
+    footerP2: 'Noch nicht alles enthalten — Zusatz-Tools und Apps fehlen in der ersten Beta-Version.',
+  },
+  fr: {
+    navDownload: 'Télécharger',
+    betaBanner: '<strong>Première Bêta</strong> — Les fonctions et apps supplémentaires ne sont pas encore incluses ; la première version ne contient que le système de base de 64 Mo. &nbsp;<a href="#kurulum">Accès anticipé →</a>',
+    heroBadge: 'Basé TinyCore · 64-Bit (x86_64) · Première Bêta (Pas encore tout)',
+    heroH1: 'Simple.<br>Puissant.<br>Pour vous.',
+    heroSub: 'Linux 64-bit basé TinyCore de 64 Mo. Tient à 64 Mo RAM et jusqu\'à 2 cœurs. Encore en bêta : pas d\'apps ni d\'outils supplémentaires dans la v1.',
+    heroBtnDl: 'Télécharger gratuitement (Bêta)',
+    heroBtnMore: 'En savoir plus ›',
+    metaSize: '64 Mo', metaSizeL: 'Taille système',
+    metaTime: '64 Mo', metaTimeL: 'Support RAM',
+    metaSupport: 'Min 2 Go', metaSupportL: 'Espace requis',
+    metaFree: '2 Cœurs', metaFreeL: 'Support CPU',
+    pillarsEyebrow: 'Pourquoi T_Os ?',
+    pillarsH2: 'Minimal en v1.<br>Encore en bêta.',
+    pillarsDesc: 'Tout n\'est pas encore présent ; première bêta. Les outils et apps supplémentaires ne sont pas dans la v1.',
+    p1h: 'Cœur de base 64 Mo', p1p: '64 Mo dès 64 Mo RAM jusqu\'à 2 cœurs. Seul le système de base est présent.',
+    p2h: 'Outils de sécurité (Absents)', p2p: 'Non préinstallés dans la première bêta. Prévus pour les futures versions.',
+    p3h: 'Apps quotidiennes (Absentes)', p3p: 'Absentes de la première version. Uniquement le système de base en bêta.',
+    gameEyebrow: 'Performances', gameH2: 'Réponse immédiate<br>à 64 Mo RAM,<br>minimal en v1.', gameP: 'Architecture 64-bit TinyCore économe. En bêta, aucun paquet supplémentaire inclus.',
+    secEyebrow: 'Cybersécurité', secH2: 'Absent de la v1.<br>Encore en bêta.', secDesc: 'Les outils ci-dessous ne sont pas encore dans la première version bêta.',
+    secWarn: 'Note : Tout n\'est pas encore disponible ; ces outils ne sont pas inclus dans la première version.',
+    appsEyebrow: 'Applications', appsH2: 'Pas encore là.<br>Absent de la v1.', appsDesc: 'Encore en bêta : les apps supplémentaires ne sont pas incluses dans la première version.',
+    specsEyebrow: 'Technique', specsH2: 'Qu\'y a-t-il dessous ?',
+    installEyebrow: 'Installation', installH2: 'T_Os en<br>5 étapes.', installDesc: 'Première bêta sans apps supplémentaires. Installez l\'image 64 Mo 64-bit sur min. 2 Go.',
+    s1h: 'Télécharger l\'ISO 64-bit', s1p: 'Téléchargez la première bêta 64 Mo 64-bit ci-dessous. Vérifiez avec SHA256.',
+    s2h: 'Écrire sur USB', s2p: 'Utilisez Balena Etcher ou Rufus pour écrire l\'ISO 64 Mo 64-bit sur USB.',
+    s3h: 'Démarrer depuis USB', s3p: 'Démarrez sur USB sur votre machine 64-bit (64 Mo RAM, jusqu\'à 2 cœurs).',
+    s4h: 'Installer sur min. 2 Go', s4p: 'Suivez l\'installation sur un disque ou partition d\'au moins 2 Go libres.',
+    s5h: 'Terminé ! (Première Bêta)', s5p: 'Retirez l\'USB et redémarrez. Seul le système de base T_Os 64 Mo 64-bit est installé.',
+    dlBtn: 'Télécharger T_Os Bêta',
+    footerP1: 'Basé TinyCore 64 Mo · 64-bit · Jusqu\'à 64 Mo RAM · Min 2 Go · Max 2 Cœurs · Gratuit',
+    footerP2: 'Pas encore tout disponible — les outils et apps supplémentaires ne sont pas dans la première bêta.',
+  },
+  es: {
+    navDownload: 'Descargar',
+    betaBanner: '<strong>Primera Beta</strong> — Las funciones y apps adicionales aún no están incluidas; la primera versión solo trae el sistema base de 64 MB. &nbsp;<a href="#kurulum">Acceso anticipado →</a>',
+    heroBadge: 'Basado en TinyCore · 64-Bit (x86_64) · Primera Beta (Aún no está todo)',
+    heroH1: 'Simple.<br>Potente.<br>Para ti.',
+    heroSub: 'Linux de 64 bits basado en TinyCore de 64 MB. Cabe en 64 MB RAM y hasta 2 núcleos. Aún en beta: sin apps ni funciones extra en la primera versión.',
+    heroBtnDl: 'Descargar gratis (Beta)',
+    heroBtnMore: 'Más información ›',
+    metaSize: '64 MB', metaSizeL: 'Tamaño sistema',
+    metaTime: '64 MB', metaTimeL: 'Soporte RAM',
+    metaSupport: 'Mín. 2 GB', metaSupportL: 'Espacio requerido',
+    metaFree: '2 Núcleos', metaFreeL: 'Soporte CPU',
+    pillarsEyebrow: '¿Por qué T_Os?',
+    pillarsH2: 'Mínimo en v1.<br>Aún en beta.',
+    pillarsDesc: 'Aún no está todo disponible; primera beta. Las herramientas y apps extra no vienen en la primera versión.',
+    p1h: 'Núcleo base de 64 MB', p1p: '64 MB desde 64 MB RAM y hasta 2 núcleos. Solo el sistema base está incluido.',
+    p2h: 'Herramientas de seguridad (No)', p2p: 'No vienen preinstaladas en la primera beta. Se añadirán en futuras versiones.',
+    p3h: 'Apps diarias (No)', p3p: 'No incluidas en la primera versión. Al estar en beta, solo está el núcleo base.',
+    gameEyebrow: 'Rendimiento', gameH2: 'Respuesta al instante<br>en 64 MB RAM,<br>mínimo en v1.', gameP: 'Arquitectura de 64 bits basada en TinyCore que ahorra memoria. Sin paquetes extra en esta beta.',
+    secEyebrow: 'Ciberseguridad', secH2: 'No en la v1.<br>Aún en beta.', secDesc: 'Las herramientas de seguridad de abajo no están en la primera versión beta.',
+    secWarn: 'Nota: Aún no está todo; estas herramientas no están incluidas en la primera versión.',
+    appsEyebrow: 'Aplicaciones', appsH2: 'Aún no disponible.<br>No viene en la v1.', appsDesc: 'Por estar en beta, las apps adicionales no vienen en la primera versión.',
+    specsEyebrow: 'Técnico', specsH2: '¿Qué hay debajo?',
+    installEyebrow: 'Instalación', installH2: 'T_Os en<br>5 pasos.', installDesc: 'Primera beta sin apps extra. Instala la imagen base de 64 MB y 64 bits en al menos 2 GB.',
+    s1h: 'Descargar ISO de 64 bits', s1p: 'Descarga la primera beta de 64 MB y 64 bits abajo. Verifica con SHA256.',
+    s2h: 'Escribir en USB', s2p: 'Usa Balena Etcher o Rufus para grabar la ISO de 64 MB y 64 bits en tu USB.',
+    s3h: 'Arrancar desde USB', s3p: 'Inicia desde USB en tu equipo de 64 bits con 64 MB de RAM y hasta 2 núcleos.',
+    s4h: 'Instalar en mín. 2 GB', s4p: 'Sigue los pasos para instalar en un disco o partición con al menos 2 GB libres.',
+    s5h: '¡Listo! (Primera Beta)', s5p: 'Retira el USB y reinicia. Solo el sistema base T_Os de 64 MB y 64 bits está instalado.',
+    dlBtn: 'Descargar T_Os Beta',
+    footerP1: 'Basado en TinyCore 64 MB · 64-bit · Hasta 64 MB RAM · Mín. 2 GB · Máx. 2 Núcleos · Gratis',
+    footerP2: 'Aún no está todo disponible — las herramientas y apps extra no vienen en la primera beta.',
+  }
+};
+
+// For languages without full translation, fall back to English
+['it','pt','ru','ar','zh','ja','ko','nl','pl','sv','hi','fa','uk','id','el'].forEach(code => {
+  translations[code] = {...translations['en'],
+    heroBadge: 'TinyCore-Based · 64-Bit (x86_64) · First Beta (Not Everything Yet)',
+  };
+});
+
+function toggleLang() {
+  const btn = document.getElementById('langBtn');
+  const dd = document.getElementById('langDropdown');
+  const isOpen = dd.classList.contains('open');
+  dd.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.setAttribute('aria-expanded', !isOpen);
+}
+
+function setLang(code, flag, locale) {
+  // Update button
+  document.getElementById('currentFlag').textContent = flag;
+  document.getElementById('currentLang').textContent = code;
+  // Mark active
+  document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  // Close dropdown
+  document.getElementById('langDropdown').classList.remove('open');
+  document.getElementById('langBtn').classList.remove('open');
+  document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
+  // Apply translations
+  const t = translations[locale] || translations['en'];
+  const s = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  s('betaBannerText', t.betaBanner);
+  s('heroBadgeText', t.heroBadge);
+  s('heroH1', t.heroH1);
+  s('heroSub', t.heroSub);
+  s('heroBtnDl', t.heroBtnDl);
+  s('heroBtnMore', t.heroBtnMore);
+  s('metaSize', t.metaSize); s('metaSizeL', t.metaSizeL);
+  s('metaTime', t.metaTime); s('metaTimeL', t.metaTimeL);
+  s('metaSupport', t.metaSupport); s('metaSupportL', t.metaSupportL);
+  s('metaFree', t.metaFree); s('metaFreeL', t.metaFreeL);
+  s('pillarsEyebrow', t.pillarsEyebrow); s('pillarsH2', t.pillarsH2); s('pillarsDesc', t.pillarsDesc);
+  s('p1h', t.p1h); s('p1p', t.p1p);
+  s('p2h', t.p2h); s('p2p', t.p2p);
+  s('p3h', t.p3h); s('p3p', t.p3p);
+  s('gameEyebrow', t.gameEyebrow); s('gameH2', t.gameH2); s('gameP', t.gameP);
+  s('secEyebrow', t.secEyebrow); s('secH2', t.secH2); s('secDesc', t.secDesc); s('secWarn', t.secWarn);
+  s('appsEyebrow', t.appsEyebrow); s('appsH2', t.appsH2); s('appsDesc', t.appsDesc);
+  s('specsEyebrow', t.specsEyebrow); s('specsH2', t.specsH2);
+  s('installEyebrow', t.installEyebrow); s('installH2', t.installH2); s('installDesc', t.installDesc);
+  s('s1h', t.s1h); s('s1p', t.s1p);
+  s('s2h', t.s2h); s('s2p', t.s2p);
+  s('s3h', t.s3h); s('s3p', t.s3p);
+  s('s4h', t.s4h); s('s4p', t.s4p);
+  s('s5h', t.s5h); s('s5p', t.s5p);
+  s('dlBtn', t.dlBtn);
+  s('navDl', t.navDownload);
+  s('footerP1', t.footerP1); s('footerP2', t.footerP2);
+  document.documentElement.lang = locale;
+  // RTL support for Arabic/Persian
+  document.body.style.direction = (locale === 'ar' || locale === 'fa') ? 'rtl' : 'ltr';
+}
+
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!document.getElementById('langSwitcher').contains(e.target)) {
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
